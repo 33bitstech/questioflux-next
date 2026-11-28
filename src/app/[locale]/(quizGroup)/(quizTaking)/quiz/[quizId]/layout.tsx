@@ -7,6 +7,7 @@ import { getTranslations } from 'next-intl/server';
 import { getPublicQuiz } from '@/utils/publicQuiz';
 import { getQuizKind } from '@/utils/quizKind';
 import { AdSenseLoader } from '@/components/Google/AdSenseScript';
+import AdultGate from '@/components/Adult/adult-gate';
 
 // a aba mostra o nome do quiz, torneio ou história que está sendo jogado (as páginas de resultado têm título próprio)
 export async function generateMetadata({ params }: IProps): Promise<Metadata> {
@@ -36,6 +37,8 @@ export default async function LayoutTaking({children, params}: IProps) {
         <main className={styles.content}>
             {/* quiz de quem assina o QuestioPlus: sem o script, sem anúncio nenhum */}
             {quiz && !quiz.adFree && <AdSenseLoader />}
+            {/* +18: aviso de idade por cima da partida e dos resultados até a confirmação */}
+            <AdultGate adult={quiz?.adult} />
             <div className={styles.top_actions}>
                 <ButtonBack
                     styles={styles}

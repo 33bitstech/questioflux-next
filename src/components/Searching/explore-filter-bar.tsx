@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server'
-import { ImageIcon, LucideIcon } from 'lucide-react'
+import { Check, EllipsisVertical, ImageIcon, LucideIcon } from 'lucide-react'
 import { QUIZ_KIND_ICONS } from '@/components/QuizTypes/quiz-type-icon'
 import ExploreFilterLink from './explore-filter-link'
 import { TStyles } from '@/types/stylesType'
@@ -40,8 +40,9 @@ const TYPE_NAMES: Record<ExploreType, string> = {
 }
 
 
-// Filtros rápidos do Explorar: idioma dos quizzes à esquerda, tipo à direita (ícones). Clicar
-// no filtro ativo tira o filtro; trocar de filtro volta para a primeira página.
+// Filtros rápidos do Explorar: idioma dos quizzes à esquerda (os da interface em cima, "Mais
+// idiomas" embaixo), tipo à direita (ícones em duas linhas de 5, a última posição é o menu ⋮
+// com "Mostrar +18"). Clicar no filtro ativo tira o filtro; trocar volta para a primeira página.
 export default async function ExploreFilterBar({ styles, filters, locale }: IProps) {
     const [t, tTypes] = await Promise.all([
         getTranslations({ locale, namespace: 'explorePage.filterBar' }),
@@ -52,24 +53,26 @@ export default async function ExploreFilterBar({ styles, filters, locale }: IPro
 
     return (
         <div className={styles.filter_bar}>
-            <nav className={styles.filter_group} aria-label={t('languages')}>
-                {/* os idiomas da interface, mais o idioma ativo quando é um dos outros */}
-                {[...EXPLORE_MAIN_LANGS, ...(filters.lang && !(EXPLORE_MAIN_LANGS as readonly string[]).includes(filters.lang) ? [filters.lang] : [])].map(lang => {
-                    const active = filters.lang === lang,
-                        name = t('langLabel', { language: exploreLangName(lang) })
-                    return (
-                        <ExploreFilterLink
-                            key={lang}
-                            styles={styles}
-                            href={hrefWith({ lang: active ? undefined : lang })}
-                            active={active}
-                            label={active ? t('remove', { filter: name }) : name}
-                            className={styles.filter_lang}
-                        >
-                            {lang.toUpperCase()}
-                        </ExploreFilterLink>
-                    )
-                })}
+            <nav className={`${styles.filter_group} ${styles.filter_langs}`} aria-label={t('languages')}>
+                <div className={styles.filter_row}>
+                    {/* os idiomas da interface, mais o idioma ativo quando é um dos outros */}
+                    {[...EXPLORE_MAIN_LANGS, ...(filters.lang && !(EXPLORE_MAIN_LANGS as readonly string[]).includes(filters.lang) ? [filters.lang] : [])].map(lang => {
+                        const active = filters.lang === lang,
+                            name = t('langLabel', { language: exploreLangName(lang) })
+                        return (
+                            <ExploreFilterLink
+                                key={lang}
+                                styles={styles}
+                                href={hrefWith({ lang: active ? undefined : lang })}
+                                active={active}
+                                label={active ? t('remove', { filter: name }) : name}
+                                className={styles.filter_lang}
+                            >
+                                {lang.toUpperCase()}
+                            </ExploreFilterLink>
+                        )
+                    })}
+                </div>
                 {/* links comuns (funcionam sem JavaScript e o Google segue) */}
                 <details className={styles.filter_more}>
                     <summary>{t('moreLanguages')}</summary>
@@ -91,7 +94,7 @@ export default async function ExploreFilterBar({ styles, filters, locale }: IPro
                 </details>
             </nav>
 
-            <nav className={styles.filter_group} aria-label={t('types')}>
+            <nav className={`${styles.filter_group} ${styles.filter_types}`} aria-label={t('types')}>
                 {EXPLORE_TYPE_SLUGS.map(type => {
                     const Icon = TYPE_ICONS[type],
                         active = filters.type === type,
@@ -109,6 +112,29 @@ export default async function ExploreFilterBar({ styles, filters, locale }: IPro
                         </ExploreFilterLink>
                     )
                 })}
+
+                {/* mais filtros: por enquanto só o +18 (quizzes +18 ficam fora da lista sem ele) */}
+                <details className={`${styles.filter_options} ${filters.adult ? styles.filter_options_on : ''}`}>
+                    <summary aria-label={t('moreFilters')} title={t('moreFilters')}>
+                        <EllipsisVertical aria-hidden="true" />
+                    </summary>
+                    <div className={styles.filter_menu}>
+                        <p>{t('moreFilters')}</p>
+                        <ExploreFilterLink
+                            styles={styles}
+                            href={hrefWith({ adult: filters.adult ? undefined : true })}
+                            active={!!filters.adult}
+                            label={filters.adult ? t('remove', { filter: t('showAdult') }) : t('showAdult')}
+                            className={styles.filter_menu_item}
+                        >
+                            <span className={styles.filter_check} aria-hidden="true">{filters.adult && <Check />}</span>
+                            <span>
+                                <strong>{t('showAdult')}</strong>
+                                <small>{t('adultHint')}</small>
+                            </span>
+                        </ExploreFilterLink>
+                    </div>
+                </details>
             </nav>
         </div>
     )

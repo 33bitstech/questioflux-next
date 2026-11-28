@@ -79,6 +79,23 @@
                 transition: opacity 0.3s ease-in-out; // Efeito de fade-in suave
             }
 
+            // capa +18 antes da confirmação de idade
+            .image_adult {
+                filter: blur(22px);
+                transform: scale(1.1);
+            }
+
+            .adult_badge {
+                position: absolute;
+                top: .6rem;
+                left: .6rem;
+                z-index: 2;
+                padding: .25rem .55rem;
+                border-radius: .5rem;
+                background-color: #e11d48;
+                @include vars.styleTexto(#fff, .8rem, 800);
+            }
+
             .footerImg {
                 position: absolute;
                 right: 0;

@@ -65,7 +65,9 @@ export default async function Aboutus({params}: IProps) {
                 <article>
                     <p>
                         {t.rich('privacy', {
-                            br:()=><br/>
+                            br:()=><br/>,
+                            b: chunks => <strong>{chunks}</strong>,
+                            link: chunks => <Link href={`/${locale}/terms`}>{chunks}</Link>
                         })}
                     </p>
                 </article>

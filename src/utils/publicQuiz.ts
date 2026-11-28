@@ -110,7 +110,7 @@ const loadIndexableQuizzes = unstable_cache(async (): Promise<IIndexableQuiz[]> 
             .filter((src): src is string => !!src && /^https?:\/\//.test(src))
             .slice(0, 20),
     }))
-}, ['indexable-quizzes-v4'], { revalidate: 60 * 60 })
+}, ['indexable-quizzes-v5'], { revalidate: 60 * 60 })
 
 // Todos os quizzes que passam na regra de indexação, já enxutos. É a lista do sitemap e
 // a fonte dos links de "mais quizzes". O backend entrega 100 quizzes por requisição com

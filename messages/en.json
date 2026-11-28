@@ -3,7 +3,7 @@
         "metadataTitle": "About us",
         "mainTitle": "<highlight>About us</highlight> & Support",
         "description": "A custom quiz site is an interactive platform where users have the freedom to create their own quizzes in a simple and intuitive way. They can customize questions, answers, and even add visual elements such as images and videos to make their quizzes more engaging.<br></br>Once a user has created a quiz, they can share it with friends or the general public, encouraging participation and interaction. Participants can answer questions, view their results, and leave comments on the quiz. This commenting functionality allows for direct feedback, discussions, and social interaction, making the process a collaborative and fun experience.<br></br>In addition, the site offers a user-friendly interface and customization options, allowing creators to adapt their quizzes to a variety of topics, such as trivia, general knowledge, personality tests, and more. The idea is to encourage creativity while promoting sharing and interaction among users.<br></br>This dynamic environment transforms quizzes into a form of social entertainment, where anyone can be both a creator and a participant in custom quizzes.",
-        "privacy": "Our quiz site values your privacy and security. Therefore, we want to clarify that we only use strictly necessary cookies to ensure the proper functioning of our site. These cookies allow you to navigate and use all the features, such as taking quizzes and accessing your response history, efficiently and securely.<br></br>Additionally, we do not store sensitive payment information in our database. All payment processing is securely handled by Stripe, one of the most recognized and trusted payment platforms in the market. Stripe adheres to the highest standards of security and compliance, ensuring that your financial data is protected throughout the transaction process.<br></br>Our commitment is to provide a safe and transparent experience for all our users. If you have any questions or concerns about our privacy policy, we are here to help.",
+        "privacy": "This is how QuestioFlux handles your data.<br></br><b>What we store:</b> for your account, your username, email, photo and password (stored encrypted; with Google sign-in, we never receive your Google password). We also store the quizzes and comments you create and your plays: answers, results and the name you typed when playing as a guest.<br></br><b>Cookies and browser storage:</b> we use a cookie to keep you signed in. Google Analytics uses cookies to measure, in aggregate, how the site is used, and Google AdSense uses cookies to show and measure ads, which may be personalized (you can change this at adssettings.google.com). The site also stores in your browser the keys to your results and invites, your age confirmation for 18+ quizzes and preferences such as theme and language. Clearing your browser data removes this information.<br></br><b>Payments:</b> processed by Stripe. We never receive or store your card details.<br></br><b>Who we share data with:</b> we do not sell your data. It only goes through the services that keep the site running (hosting, image storage, Google and Stripe).<br></br><b>Your rights:</b> you can edit your data in settings, hide your activity and delete your account. To request a copy or the deletion of your data, write to the support email below. The rules for using the site are in our <link>terms of use</link>.",
         "supportLabel": "Support email:"
     },
     "landingPage": {
@@ -36,7 +36,8 @@
         "footer": {
             "aboutLink": "About us",
             "blogLink": "Blog",
-            "pricingLink": "Pricing"
+            "pricingLink": "Pricing",
+            "termsLink": "Terms of use"
         },
         "metadataTitle": "QuestioFlux | Free Quiz Maker, Brackets and Interactive Stories",
         "metadataDesc": "Create free quizzes online: trivia with leaderboards, online tests, about me and personality quizzes, plus favorites tournaments, interactive stories and compatibility tests. Share the link and see the results.",
@@ -87,7 +88,8 @@
             "passwordRequired": "Password field is required",
             "confirmPasswordRequired": "Confirm password is required",
             "nameIsEmail": "Your username cannot be an email address: it is shown publicly."
-        }
+        },
+        "termsNotice": "By creating an account, you agree to the <link>terms of use</link>."
     },
     "profileUpload": {
         "instruction": "Choose your profile picture",
@@ -172,7 +174,8 @@
             "drafts": "Drafts",
             "config": "Settings",
             "about": "About-us",
-            "blog": "Blog"
+            "blog": "Blog",
+            "terms": "Terms of use"
         },
         "themeWidget": {
             "light": "Light",
@@ -307,7 +310,10 @@
             "types": "Quiz type",
             "langLabel": "Quizzes in {language}",
             "remove": "{filter} (click to remove the filter)",
-            "moreLanguages": "More languages"
+            "moreLanguages": "More languages",
+            "moreFilters": "More filters",
+            "showAdult": "Show 18+",
+            "adultHint": "Includes quizzes their creators marked as adult content."
         }
     },
     "quizCard": {
@@ -578,7 +584,8 @@
                 "idiom": "Content language",
                 "finalMessages": "Appearance of message at the end of the Quiz:",
                 "kind": "Type",
-                "status": "Status"
+                "status": "Status",
+                "audience": "Rating"
             },
             "placeholders": {
                 "tags": "Write and use \",\" to separate tags",
@@ -622,7 +629,9 @@
                 },
                 "statusDraft": "Draft",
                 "statusFinished": "Finished",
-                "zh": "Chinese (Simplified)"
+                "zh": "Chinese (Simplified)",
+                "audienceAll": "All ages",
+                "audienceAdult": "18+ (adult content)"
             },
             "buttons": {
                 "back": "Back",
@@ -671,7 +680,8 @@
             },
             "hints": {
                 "idiom": "{kind, select, tournament {The language the options are written in. It feeds the language filter in Explore and does not change the tournament address.} story {The language the story is written in. It feeds the language filter in Explore and does not change the story address.} compatibility {The language the questions are written in. It feeds the language filter in Explore and does not change the test address.} other {The language the questions are written in. It feeds the language filter in Explore and does not change the quiz address.}}",
-                "visibility": "Public: appears on your profile and in Explore, and anyone can play. Private: only people with the link can play, and it stays out of Explore and search results."
+                "visibility": "Public: appears on your profile and in Explore, and anyone can play. Private: only people with the link can play, and it stays out of Explore and search results.",
+                "audience": "18+: the quiz opens with an age warning, shows no ads, stays out of Google and only appears in Explore for people who turn on \"Show 18+\"."
             }
         }
     },
@@ -1747,6 +1757,12 @@
             "playedOn": "You answered on {date}",
             "lastAnswer": "last answer on {date}",
             "open": "See who answered"
+        },
+        "myResults": {
+            "title": "{count, plural, one {Your result} other {Your results}}",
+            "text": "Come back anytime to see your result again.",
+            "playedOn": "You played on {date}",
+            "open": "See result"
         }
     },
     "experienceEditor": {
@@ -2551,5 +2567,113 @@
             "text": "Start for free now. You can subscribe later, whenever you need to.",
             "cta": "Create a quiz"
         }
+    },
+    "adultGate": {
+        "title": "18+ content",
+        "text": "The creator of this quiz marked it as adult content. To continue, confirm that you are 18 or older.",
+        "confirm": "I'm 18 or older",
+        "leave": "Back to Explore"
+    },
+    "termsPage": {
+        "metadataTitle": "Terms of use | QuestioFlux",
+        "metadataDesc": "The rules for using QuestioFlux: your account, the quizzes you create, 18+ content, what is not allowed, moderation, QuestioPlus and ads.",
+        "title": "Terms of use",
+        "updated": "Last updated: November 28, 2026",
+        "intro": "These terms apply to everyone who uses QuestioFlux: people who create quizzes, people who play with an account and people who play as guests. By using the site, you agree to them. If you do not agree, do not use the site.",
+        "contents": "On this page",
+        "contact": "Questions, reports or requests about your data:",
+        "privacyLink": "How we handle your data is explained in our <link>privacy policy</link>.",
+        "sections": [
+            {
+                "id": "accounts",
+                "title": "1. Who can use the site and your account",
+                "items": [
+                    "You must be at least 13 years old to create an account. If you are under 18, you need permission from a parent or guardian.",
+                    "You are responsible for your account and for everything done with it. Use accurate information, do not share your password and contact support if you notice access that was not yours.",
+                    "Your username and photo are visible to other people on your profile, on the quizzes you create, in comments and in the lists of people who played."
+                ]
+            },
+            {
+                "id": "content",
+                "title": "2. The content you create",
+                "items": [
+                    "The quizzes, images and comments you publish remain yours. By publishing them, you allow QuestioFlux to store, display and distribute them on the site, in shared links, in social media previews and in quizzes embedded on other sites, for as long as they are published.",
+                    "Only use text and images you created or have permission to use. You are responsible for what you publish.",
+                    "A private quiz stays out of Explore and search, but anyone with the link can open it. It is still subject to these terms."
+                ]
+            },
+            {
+                "id": "adult",
+                "title": "3. 18+ content",
+                "items": [
+                    "The 18+ rating is for quizzes with violent content (such as graphic violence or descriptions of real crimes) or sexual content with an educational purpose (such as sex education, health and relationships).",
+                    "Explicit sexual content (pornography, explicit nudity or detailed descriptions of sexual acts) is not allowed in public quizzes, even when marked 18+. Public quizzes with this content will be removed.",
+                    "The creator of a quiz is responsible for marking it 18+. QuestioFlux may mark, make private or remove quizzes that are not rated correctly.",
+                    "An 18+ quiz opens with an age warning, shows no ads, stays out of Google and only appears in Explore for people who turn on the \"Show 18+\" filter. By confirming the warning, you state that you are 18 or older. If you are under 18, do not access 18+ content."
+                ]
+            },
+            {
+                "id": "prohibited",
+                "title": "4. What is not allowed in any quiz, public or private",
+                "items": [
+                    "Any sexual content involving people under 18. It is removed immediately, the account is closed and the case is reported to the authorities.",
+                    "Intimate or sexual images of someone without their consent.",
+                    "Hate speech or discrimination based on race, color, ethnicity, religion, origin, gender, sexual orientation, disability or age.",
+                    "Harassment, threats, stalking or sharing other people's personal data (address, phone number, documents) without permission.",
+                    "Encouraging violence, suicide, self-harm or eating disorders.",
+                    "Illegal content, scams, spam, malicious links or attempts to deceive players (for example, asking for passwords or payment details).",
+                    "Impersonating another person or company, or using copyrighted content without permission.",
+                    "Interfering with how the site works (automating accounts, getting around limits, exploiting bugs)."
+                ]
+            },
+            {
+                "id": "moderation",
+                "title": "5. Moderation and reports",
+                "items": [
+                    "QuestioFlux may, without prior notice, remove content, change a quiz's rating or visibility and suspend or close accounts that break these terms.",
+                    "To report a quiz, a comment or an account, write to support.questioflux@gmail.com with the link and the reason. If your content was removed and you think it was a mistake, write to the same address."
+                ]
+            },
+            {
+                "id": "playing",
+                "title": "6. Playing and results",
+                "items": [
+                    "When you play, your name (or the name you typed as a guest) and your result may appear in the quiz's list of players and leaderboard. You can hide your activity in your account settings.",
+                    "Your result page has its own link: anyone who receives the link can see the result.",
+                    "In the compatibility test, each person's answers are only visible to them and to the person they were paired with (the one who invited them or the one who answered their invite). The quiz creator only sees names and percentages, like any visitor."
+                ]
+            },
+            {
+                "id": "plus",
+                "title": "7. QuestioPlus and payments",
+                "items": [
+                    "QuestioPlus is a subscription with extra features. The price, features and renewal and cancellation terms are shown on the pricing page and on the checkout screen before you confirm.",
+                    "Payments are processed by Stripe. QuestioFlux never receives or stores your card details.",
+                    "You can cancel your subscription at any time. The features stay active until the end of the period you already paid for."
+                ]
+            },
+            {
+                "id": "ads",
+                "title": "8. Ads",
+                "items": [
+                    "The site shows Google AdSense ads. Quizzes by QuestioPlus subscribers and 18+ quizzes show no ads."
+                ]
+            },
+            {
+                "id": "liability",
+                "title": "9. Availability and liability",
+                "items": [
+                    "QuestioFlux is provided as is. We work to keep the site online and your data safe, but failures, outages or data loss can happen.",
+                    "Quizzes are created by users. QuestioFlux does not review content in advance or guarantee that it is accurate. Personality, compatibility and similar quiz results are entertainment, not a diagnosis or advice."
+                ]
+            },
+            {
+                "id": "changes",
+                "title": "10. Changes to these terms",
+                "items": [
+                    "We may update these terms. The date at the top of the page shows the latest change. If a change is significant, we will announce it on the site. Continuing to use the site after a change means you accept the new version."
+                ]
+            }
+        ]
     }
 }

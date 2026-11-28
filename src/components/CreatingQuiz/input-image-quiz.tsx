@@ -7,6 +7,7 @@ import '@/assets/styles/auth.scss'
 import Image from 'next/image';
 import { useGlobalMessage } from '@/contexts/globalMessageContext';
 import { useTranslations } from 'next-intl';
+import { useImageDrop } from '@/components/Experiences/Editor/use-image-drop';
 
 interface ImageUploaderProps {
     onFileChange: (file: File | null) => void; 
@@ -26,7 +27,11 @@ export default function InputImageQuiz({ onFileChange, originalImage}: ImageUplo
             return; 
         }
 
-        const image = files[0];
+        acceptImage(files[0]);
+    };
+
+    // escolhida no seletor ou arrastada do computador para o espaço da capa
+    const acceptImage = (image: File) => {
         if (!image.name.match(/\.(jpg|jpeg|png|gif|svg|webp|ico)$/i)) {
             setError(t('sharedErrors.invalidFileType'))
             onFileChange(null); 
@@ -36,6 +41,8 @@ export default function InputImageQuiz({ onFileChange, originalImage}: ImageUplo
         setDraftImage(URL.createObjectURL(image));
         onFileChange(image);
     };
+
+    const { dragging, dropProps } = useImageDrop(acceptImage);
 
     //in edit
     useEffect(()=>{
@@ -51,7 +58,11 @@ export default function InputImageQuiz({ onFileChange, originalImage}: ImageUplo
                 onChange={handleImage} 
                 accept='image/*'
             />
-            <label htmlFor="imageQuiz">
+            <label
+                htmlFor="imageQuiz"
+                {...dropProps}
+                style={dragging ? { outline: '3px dashed var(--background-button)', outlineOffset: '-10px', opacity: .85 } : undefined}
+            >
                 <span>
                     {draftImage ? (
                         <Image 

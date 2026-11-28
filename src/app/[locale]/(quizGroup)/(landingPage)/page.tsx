@@ -250,6 +250,7 @@ export default async function LandingPage({ params }: IProps) {
                 <Link locale={locale} href={'/about-us'}>{t('footer.aboutLink')}</Link>
                 <Link locale={locale} href={'/pricing'}>{t('footer.pricingLink')}</Link>
                 <Link locale={locale} href={'/blog'}>{t('footer.blogLink')}</Link>
+                <Link locale={locale} href={'/terms'}>{t('footer.termsLink')}</Link>
             </footer>
         </>
     );

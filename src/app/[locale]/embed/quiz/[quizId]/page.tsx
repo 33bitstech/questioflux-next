@@ -8,6 +8,7 @@ import { getQuizKind, isExperienceKind } from '@/utils/quizKind'
 import EmbedExperience from '@/components/Experiences/embed-experience'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import AdultGate from '@/components/Adult/adult-gate'
 
 interface IProps {
     params: Promise<{ locale: string, quizId: string }>
@@ -42,6 +43,7 @@ export default async function EmbedQuizPage({ params }: IProps) {
     if (isExperienceKind(getQuizKind(quiz))) {
         return (
             <main className={styles.content}>
+                <AdultGate adult={quiz.adult} embed />
                 <EmbedExperience quiz={quiz} styles={takingStyles} quizUrl={quizCanonicalUrl(quiz)} />
             </main>
         )
@@ -49,6 +51,7 @@ export default async function EmbedQuizPage({ params }: IProps) {
 
     return (
         <main className={styles.content}>
+            <AdultGate adult={quiz.adult} embed />
             <EmbedQuiz
                 quiz={quiz}
                 styles={takingStyles}

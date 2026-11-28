@@ -19,7 +19,7 @@ import { quizParams, trackEvent } from '@/utils/analytics'
 import { storyEndings } from '@/utils/experiences'
 import { quizCanonicalUrl } from '@/utils/seo'
 import ExperiencePlayer from './Play/experience-player'
-import MyInvites from './my-invites'
+import MyParticipations from './my-participations'
 import RegisterComponent from '../AuthForms/register-component'
 import LoginComponent from '../AuthForms/login-component'
 import GuestForm from '../AuthForms/Guest/guest-form'
@@ -217,8 +217,8 @@ export default function ExperienceTaking({ quiz, invite, embed, onFinished }: IP
                         <Play aria-hidden="true" /> {t('start')}
                     </button>
 
-                    {/* já jogou (talvez em outra aba ou aparelho): volta aos convites sem criar outro link */}
-                    {kind === 'compatibility' && !embed && <MyInvites quizId={quiz.quizId} inviteBaseUrl={`${quizCanonicalUrl(quiz)}/taking`} />}
+                    {/* já jogou (talvez em outra aba ou aparelho): volta ao resultado (na compatibilidade, aos convites, sem criar outro link) */}
+                    {!embed && <MyParticipations quizId={quiz.quizId} compatibility={kind === 'compatibility'} inviteBaseUrl={`${quizCanonicalUrl(quiz)}/taking`} />}
                 </div>
             ) : (
                 <>

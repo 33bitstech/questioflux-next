@@ -39,6 +39,8 @@ export default interface IQuizes {
     draft?: boolean
     type?: 'default/RW' | 'image/RW',
     kind?: QuizKind,
+    // +18: aviso de idade antes de abrir, sem anúncios, fora do Google e do Explorar (a não ser com "Mostrar +18")
+    adult?: boolean,
     // recursos pagos já liberados neste quiz (assinatura ou crédito avulso usado nele)
     premiumUnlocked?: boolean,
     // só na página pública: quem criou assina o QuestioPlus, então as páginas do quiz não

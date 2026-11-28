@@ -3,7 +3,7 @@
         "metadataTitle": "Sobre nós",
         "mainTitle": "<highlight>Sobre nós</highlight> & Suporte",
         "description": "Um site de quiz personalizado é uma plataforma interativa onde os usuários têm a liberdade de criar seus próprios quizzes de forma simples e intuitiva. Eles podem personalizar perguntas, respostas e até adicionar elementos visuais como imagens e vídeos para tornar seus quizzes mais envolventes.<br></br>Uma vez que um usuário cria um quiz, ele pode compartilhá-lo com amigos ou com o público em geral, incentivando a participação e a interação. Os participantes podem responder às perguntas, ver seus resultados e deixar comentários no quiz. Essa funcionalidade de comentários permite feedback direto, discussões e interação social, tornando o processo uma experiência colaborativa e divertida.<br></br>Além disso, o site oferece uma interface amigável e opções de personalização, permitindo que os criadores adaptem seus quizzes a uma variedade de temas, como curiosidades, conhecimentos gerais, testes de personalidade e mais. A ideia é incentivar a criatividade enquanto se promove o compartilhamento e a interação entre os usuários.<br></br>Este ambiente dinâmico transforma os quizzes em uma forma de entretenimento social, onde qualquer pessoa pode ser tanto um criador quanto um participante em quizzes personalizados.",
-        "privacy": "Nosso site de quizzes valoriza sua privacidade e segurança. Por isso, queremos esclarecer que utilizamos apenas cookies estritamente necessários para garantir o bom funcionamento do nosso site. Esses cookies permitem que você navegue e utilize todas as funcionalidades, como responder a quizzes e acessar seu histórico de respostas, de forma eficiente e segura.<br></br>Além disso, não armazenamos informações de pagamento sensíveis em nosso banco de dados. Todo o processamento de pagamentos é tratado de forma segura pela Stripe, uma das plataformas de pagamento mais reconhecidas e confiáveis do mercado. A Stripe adere aos mais altos padrões de segurança e conformidade, garantindo que seus dados financeiros estejam protegidos durante todo o processo da transação.<br></br>Nosso compromisso é fornecer uma experiência segura e transparente para todos os nossos usuários. Se você tiver alguma dúvida ou preocupação sobre nossa política de privacidade, estamos à disposição para ajudar.",
+        "privacy": "Esta é a forma como o QuestioFlux trata os seus dados.<br></br><b>O que guardamos:</b> da sua conta, o nome de usuário, o e-mail, a foto e a senha (guardada criptografada; com o login do Google, não recebemos a sua senha do Google). Também guardamos os quizzes e comentários que você cria e as suas partidas: respostas, resultados e o nome que você digitou ao jogar como visitante.<br></br><b>Cookies e armazenamento no navegador:</b> usamos um cookie para manter você conectado. O Google Analytics usa cookies para medir de forma estatística como o site é usado, e o Google AdSense usa cookies para mostrar e medir anúncios, que podem ser personalizados (você pode mudar isso em adssettings.google.com). O site também guarda no seu navegador as chaves dos seus resultados e convites, a confirmação de idade dos quizzes +18 e preferências como tema e idioma. Apagar os dados do navegador remove essas informações.<br></br><b>Pagamentos:</b> são processados pela Stripe. Não recebemos nem guardamos os dados do seu cartão.<br></br><b>Com quem compartilhamos:</b> não vendemos os seus dados. Eles passam apenas pelos serviços que fazem o site funcionar (hospedagem, armazenamento de imagens, Google e Stripe).<br></br><b>Seus direitos:</b> você pode editar os seus dados nas configurações, ocultar a sua atividade e apagar a sua conta. Para pedir uma cópia ou a exclusão dos seus dados, escreva para o e-mail de suporte abaixo. As regras de uso do site estão nos <link>termos de uso</link>.",
         "supportLabel": "E-mail de suporte:"
     },
     "landingPage": {
@@ -36,7 +36,8 @@
         "footer": {
             "aboutLink": "Sobre nós",
             "blogLink": "Blog",
-            "pricingLink": "Planos"
+            "pricingLink": "Planos",
+            "termsLink": "Termos de uso"
         },
         "metadataTitle": "QuestioFlux | Crie Quizzes, Torneios e Histórias Interativas Grátis",
         "metadataDesc": "Crie quizzes grátis: perguntas e respostas com ranking, provas online, quiz sobre mim e de personalidade, além de torneios de favoritos, histórias interativas e testes de compatibilidade. Compartilhe o link e veja os resultados.",
@@ -87,7 +88,8 @@
             "passwordRequired": "O campo senha é obrigatório",
             "confirmPasswordRequired": "A confirmação de senha é obrigatória",
             "nameIsEmail": "O nome de usuário não pode ser um e-mail: ele aparece em público."
-        }
+        },
+        "termsNotice": "Ao criar a conta, você concorda com os <link>termos de uso</link>."
     },
     "profileUpload": {
         "instruction": "Escolha sua foto de perfil",
@@ -172,7 +174,8 @@
             "drafts": "Rascunhos",
             "config": "Configurações",
             "about": "Sobre-nós",
-            "blog": "Blog"
+            "blog": "Blog",
+            "terms": "Termos de uso"
         },
         "themeWidget": {
             "light": "Claro",
@@ -307,7 +310,10 @@
             "types": "Tipo de quiz",
             "langLabel": "Quizzes em {language}",
             "remove": "{filter} (clique para tirar o filtro)",
-            "moreLanguages": "Mais idiomas"
+            "moreLanguages": "Mais idiomas",
+            "moreFilters": "Mais filtros",
+            "showAdult": "Mostrar +18",
+            "adultHint": "Inclui os quizzes que o criador marcou como conteúdo adulto."
         }
     },
     "quizCard": {
@@ -578,7 +584,8 @@
                 "idiom": "Idioma do conteúdo",
                 "finalMessages": "Aparência da mensagem no final do Quiz:",
                 "kind": "Tipo",
-                "status": "Situação"
+                "status": "Situação",
+                "audience": "Classificação"
             },
             "placeholders": {
                 "tags": "Escreva e use \",\" para separar as tags",
@@ -622,7 +629,9 @@
                 },
                 "statusDraft": "Rascunho",
                 "statusFinished": "Finalizado",
-                "zh": "Chinês (simplificado)"
+                "zh": "Chinês (simplificado)",
+                "audienceAll": "Livre",
+                "audienceAdult": "+18 (conteúdo adulto)"
             },
             "buttons": {
                 "back": "Voltar",
@@ -671,7 +680,8 @@
             },
             "hints": {
                 "idiom": "{kind, select, tournament {A língua em que as opções estão escritas. Serve para o filtro de idioma do Explorar e não muda o endereço do torneio.} story {A língua em que a história está escrita. Serve para o filtro de idioma do Explorar e não muda o endereço da história.} compatibility {A língua em que as perguntas estão escritas. Serve para o filtro de idioma do Explorar e não muda o endereço do teste.} other {A língua em que as perguntas estão escritas. Serve para o filtro de idioma do Explorar e não muda o endereço do quiz.}}",
-                "visibility": "Público: aparece no seu perfil e no Explorar, e qualquer pessoa pode jogar. Privado: só quem tem o link joga, e ele fica fora do Explorar e das buscas."
+                "visibility": "Público: aparece no seu perfil e no Explorar, e qualquer pessoa pode jogar. Privado: só quem tem o link joga, e ele fica fora do Explorar e das buscas.",
+                "audience": "+18: o quiz abre com um aviso de idade, não tem anúncios, fica fora do Google e só aparece no Explorar para quem ligar \"Mostrar +18\"."
             }
         }
     },
@@ -1747,6 +1757,12 @@
             "playedOn": "Você respondeu em {date}",
             "lastAnswer": "última resposta em {date}",
             "open": "Ver quem respondeu"
+        },
+        "myResults": {
+            "title": "{count, plural, one {Seu resultado} other {Seus resultados}}",
+            "text": "Volte aqui quando quiser para ver o seu resultado de novo.",
+            "playedOn": "Você jogou em {date}",
+            "open": "Ver resultado"
         }
     },
     "experienceEditor": {
@@ -2551,5 +2567,113 @@
             "text": "Comece grátis agora. Você pode assinar depois, quando precisar.",
             "cta": "Criar um quiz"
         }
+    },
+    "adultGate": {
+        "title": "Conteúdo +18",
+        "text": "Quem criou este quiz marcou o conteúdo como adulto. Para continuar, confirme que você tem 18 anos ou mais.",
+        "confirm": "Tenho 18 anos ou mais",
+        "leave": "Voltar para o Explorar"
+    },
+    "termsPage": {
+        "metadataTitle": "Termos de uso | QuestioFlux",
+        "metadataDesc": "Regras para usar o QuestioFlux: conta, quizzes que você cria, conteúdo +18, o que é proibido, moderação, QuestioPlus e anúncios.",
+        "title": "Termos de uso",
+        "updated": "Última atualização: 28 de novembro de 2026",
+        "intro": "Estes termos valem para todo mundo que usa o QuestioFlux: quem cria quizzes, quem joga com conta e quem joga como visitante. Ao usar o site, você concorda com eles. Se não concordar, não use o site.",
+        "contents": "Nesta página",
+        "contact": "Dúvidas, denúncias ou pedidos sobre os seus dados:",
+        "privacyLink": "Como tratamos os seus dados está na <link>política de privacidade</link>.",
+        "sections": [
+            {
+                "id": "accounts",
+                "title": "1. Quem pode usar e a sua conta",
+                "items": [
+                    "Você precisa ter pelo menos 13 anos para criar uma conta. Quem tem menos de 18 anos precisa da autorização dos pais ou responsáveis.",
+                    "Você é responsável pela sua conta e pelo que é feito com ela. Use dados verdadeiros, não compartilhe a sua senha e avise o suporte se perceber um acesso que não foi seu.",
+                    "Seu nome de usuário e sua foto aparecem para outras pessoas no seu perfil, nos quizzes que você cria, nos comentários e nas listas de quem jogou."
+                ]
+            },
+            {
+                "id": "content",
+                "title": "2. O conteúdo que você cria",
+                "items": [
+                    "Os quizzes, imagens e comentários que você publica continuam sendo seus. Ao publicá-los, você autoriza o QuestioFlux a guardá-los, exibi-los e distribuí-los no site, nos links compartilhados, nas prévias em redes sociais e nos quizzes incorporados em outros sites, enquanto estiverem publicados.",
+                    "Você só pode usar textos e imagens que criou ou que tem permissão para usar. Você é responsável pelo que publica.",
+                    "Quiz privado fica fora do Explorar e das buscas, mas qualquer pessoa com o link pode abri-lo. Ele continua sujeito a estes termos."
+                ]
+            },
+            {
+                "id": "adult",
+                "title": "3. Conteúdo +18",
+                "items": [
+                    "A classificação +18 é para quizzes com conteúdo violento (como violência gráfica ou descrições de crimes reais) ou com conteúdo sexual de caráter educativo (como educação sexual, saúde e relacionamentos).",
+                    "Conteúdo sexual explícito (pornografia, nudez explícita ou descrição detalhada de atos sexuais) não é permitido em quizzes públicos, mesmo marcados como +18. Quizzes públicos com esse conteúdo serão removidos.",
+                    "Quem cria o quiz é responsável por marcá-lo como +18. O QuestioFlux pode marcar, tornar privado ou remover quizzes que não estiverem classificados corretamente.",
+                    "Um quiz +18 abre com um aviso de idade, não mostra anúncios, fica fora do Google e só aparece no Explorar para quem ligar o filtro \"Mostrar +18\". Ao confirmar o aviso, você declara ter 18 anos ou mais. Se você tem menos de 18 anos, não acesse conteúdo +18."
+                ]
+            },
+            {
+                "id": "prohibited",
+                "title": "4. O que é proibido em qualquer quiz, público ou privado",
+                "items": [
+                    "Qualquer conteúdo sexual envolvendo menores de 18 anos. Esse conteúdo é removido na hora, a conta é encerrada e o caso é comunicado às autoridades.",
+                    "Imagens íntimas ou sexuais de alguém sem o consentimento dessa pessoa.",
+                    "Discurso de ódio ou discriminação por raça, cor, etnia, religião, origem, gênero, orientação sexual, deficiência ou idade.",
+                    "Assédio, ameaças, perseguição ou exposição de dados pessoais de outras pessoas (endereço, telefone, documentos) sem permissão.",
+                    "Incentivo à violência, ao suicídio, à automutilação ou a transtornos alimentares.",
+                    "Conteúdo ilegal, golpes, spam, links maliciosos ou tentativas de enganar quem joga (por exemplo, pedir senhas ou dados de pagamento).",
+                    "Se passar por outra pessoa ou empresa, ou usar conteúdo protegido por direitos autorais sem permissão.",
+                    "Atrapalhar o funcionamento do site (automatizar contas, burlar limites, explorar falhas)."
+                ]
+            },
+            {
+                "id": "moderation",
+                "title": "5. Moderação e denúncias",
+                "items": [
+                    "O QuestioFlux pode, sem aviso prévio, remover conteúdo, mudar a classificação ou a visibilidade de um quiz e suspender ou encerrar contas que descumprirem estes termos.",
+                    "Para denunciar um quiz, um comentário ou uma conta, escreva para support.questioflux@gmail.com com o link e o motivo. Se o seu conteúdo foi removido e você acha que foi um engano, escreva para o mesmo e-mail."
+                ]
+            },
+            {
+                "id": "playing",
+                "title": "6. Jogar e os resultados",
+                "items": [
+                    "Ao jogar, o seu nome (ou o nome que você digitou como visitante) e o seu resultado podem aparecer na lista de quem jogou e no ranking do quiz. Você pode ocultar a sua atividade nas configurações da conta.",
+                    "A página do seu resultado tem um link próprio: quem receber o link vê o resultado.",
+                    "No teste de compatibilidade, as respostas de cada pessoa só aparecem para ela e para quem formou a dupla com ela (quem convidou e quem respondeu pelo convite). Quem criou o quiz vê apenas os nomes e as porcentagens, como qualquer visitante."
+                ]
+            },
+            {
+                "id": "plus",
+                "title": "7. QuestioPlus e pagamentos",
+                "items": [
+                    "O QuestioPlus é uma assinatura com recursos extras. O preço, os recursos e as condições de renovação e cancelamento aparecem na página de planos e na tela de pagamento antes de você confirmar.",
+                    "Os pagamentos são processados pela Stripe. O QuestioFlux não recebe nem guarda os dados do seu cartão.",
+                    "Você pode cancelar a assinatura a qualquer momento. Os recursos continuam até o fim do período já pago."
+                ]
+            },
+            {
+                "id": "ads",
+                "title": "8. Anúncios",
+                "items": [
+                    "O site mostra anúncios do Google AdSense. Os quizzes de quem assina o QuestioPlus e os quizzes +18 não mostram anúncios."
+                ]
+            },
+            {
+                "id": "liability",
+                "title": "9. Disponibilidade e responsabilidade",
+                "items": [
+                    "O QuestioFlux é oferecido como está. Trabalhamos para manter o site no ar e os dados seguros, mas podem acontecer falhas, interrupções ou perda de dados.",
+                    "Os quizzes são criados pelos usuários. O QuestioFlux não confere previamente o conteúdo nem garante que ele esteja correto. Resultados de quizzes de personalidade, compatibilidade e semelhantes são entretenimento, não diagnóstico ou aconselhamento."
+                ]
+            },
+            {
+                "id": "changes",
+                "title": "10. Mudanças nestes termos",
+                "items": [
+                    "Podemos atualizar estes termos. A data no topo da página mostra a última mudança. Se a mudança for importante, avisaremos no site. Continuar usando o site depois da mudança significa que você concorda com a nova versão."
+                ]
+            }
+        ]
     }
 }

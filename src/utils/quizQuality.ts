@@ -21,6 +21,8 @@ export interface QuizQualityInput {
     quizThumbnail?: string
     isPrivate?: boolean
     draft?: boolean
+    // +18 nunca vai para o Google
+    adult?: boolean
     usersCount?: number
     // 'aboutMe' = quiz sobre o próprio criador
     kind?: string
@@ -44,7 +46,7 @@ export interface QuizQualitySignals {
 
 export type QuizQualityReason =
     | 'private' | 'draft' | 'title' | 'few-questions' | 'thin-text'
-    | 'personal' | 'weak-metadata' | 'low-score'
+    | 'personal' | 'weak-metadata' | 'low-score' | 'adult'
 
 export interface QuizQualityResult {
     indexable: boolean
@@ -226,6 +228,7 @@ export function evaluateQuizQuality(quiz: QuizQualityInput): QuizQualityResult {
 
     if (quiz.isPrivate) return fail('private')
     if (quiz.draft) return fail('draft')
+    if (quiz.adult) return fail('adult')
     if (normalize(quiz.title).length < 4) return fail('title')
 
     if (signals.questions < (isImageQuiz ? MIN_IMAGE_QUESTIONS : MIN_TEXT_QUESTIONS)) return fail('few-questions')

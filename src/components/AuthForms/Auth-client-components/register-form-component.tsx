@@ -164,6 +164,13 @@ export default function RegisterFormComponent({handleRegisterAndFinishQuiz, toLo
                 <input type="submit" value={t('submitButton')} disabled={loading} />
 
                 <GoogleAuthButton locale={locale} googleReturn={googleReturn} />
+
+                {/* nova aba: o cadastro pode estar num popup e não pode perder o que foi digitado */}
+                <p className='terms-notice'>
+                    {t.rich('termsNotice', {
+                        link: chunks => <Link href='/terms' target='_blank' rel='noopener'>{chunks}</Link>
+                    })}
+                </p>
             </div>
             <div className='second-part-section'>
                 <ProfileUploadComponent

@@ -46,6 +46,7 @@ export default function FormEditQuiz({ styles, quiz }: IProps) {
         [category, setCategory] = useState<string>(''),
         [tagsString, setTagsString] = useState<string>(''),
         [visibility, setVisibility] = useState<string>(''),
+        [audience, setAudience] = useState<'all' | 'adult'>('all'),
         [idiom, setIdiom] = useState<ContentLanguage>('EN-US'),
         // já no primeiro desenho com o tipo salvo: sem isso, um torneio aparece por um instante
         // como quiz (dicas, placeholder e mensagens finais de quiz)
@@ -78,6 +79,7 @@ export default function FormEditQuiz({ styles, quiz }: IProps) {
             category,
             tagsString,
             visibility,
+            audience,
             idiom,
             kind,
             draft,
@@ -87,7 +89,7 @@ export default function FormEditQuiz({ styles, quiz }: IProps) {
         });
 
         return currentSnapshot !== initialSnapshot || imageData !== null;
-    }, [initialSnapshot, title, desc, category, tagsString, visibility, idiom, kind, draft, results, finalMessages, imageData])
+    }, [initialSnapshot, title, desc, category, tagsString, visibility, audience, idiom, kind, draft, results, finalMessages, imageData])
 
     const hasQuestions = (quiz?.qtdQuestions ?? 0) > 0
     const savedKind = getQuizKind(quiz)
@@ -125,6 +127,7 @@ export default function FormEditQuiz({ styles, quiz }: IProps) {
                     category,
                     tags,
                     isPrivate,
+                    adult: audience === 'adult',
                     draft,
                     idiom,
                     kind,
@@ -177,6 +180,7 @@ export default function FormEditQuiz({ styles, quiz }: IProps) {
                 category,
                 tagsString,
                 visibility,
+                audience,
                 idiom,
                 kind,
                 draft,
@@ -210,6 +214,7 @@ export default function FormEditQuiz({ styles, quiz }: IProps) {
             const initialCategory = quiz.category || '';
             const initialTags = (quiz.tags ?? []).join(', ');
             const initialVisibility = quiz.isPrivate ? 'private' : 'public';
+            const initialAudience = quiz.adult ? 'adult' : 'all';
             // quizzes antigos guardam 'en'
             const initialIdiom = normalizeContentLanguage(quiz.idiom) ?? 'EN-US';
             const initialMessages = quiz.resultMessages || null;
@@ -223,6 +228,7 @@ export default function FormEditQuiz({ styles, quiz }: IProps) {
             setCategory(initialCategory)
             setTagsString(initialTags)
             setVisibility(initialVisibility)
+            setAudience(initialAudience)
             setIdiom(initialIdiom)
             setKind(initialKind)
             setDraft(initialDraft)
@@ -237,6 +243,7 @@ export default function FormEditQuiz({ styles, quiz }: IProps) {
                 category: initialCategory,
                 tagsString: initialTags,
                 visibility: initialVisibility,
+                audience: initialAudience,
                 idiom: initialIdiom,
                 kind: initialKind,
                 draft: initialDraft,
@@ -322,6 +329,14 @@ export default function FormEditQuiz({ styles, quiz }: IProps) {
                     <option value="private">{tShared('selects.private')}</option>
                 </select>
                 <p id='visibility-hint' className={styles.kind_hint}>{tShared('hints.visibility')}</p>
+            </InputTextQuiz>
+
+            <InputTextQuiz styles={styles} labelFor='audience' labelValue={tShared('labels.audience')}>
+                <select id="audience" value={audience} onChange={e => setAudience(e.target.value as 'all' | 'adult')} aria-describedby='audience-hint'>
+                    <option value="all">{tShared('selects.audienceAll')}</option>
+                    <option value="adult">{tShared('selects.audienceAdult')}</option>
+                </select>
+                <p id='audience-hint' className={styles.kind_hint}>{tShared('hints.audience')}</p>
             </InputTextQuiz>
 
             <InputTextQuiz styles={styles} labelFor='status' labelValue={tShared('labels.status')}>

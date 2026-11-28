@@ -156,6 +156,150 @@
             }
         }
 
+        // idiomas: os da interface numa linha, "Mais idiomas" na de baixo
+        .filter_langs {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .filter_row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+
+        // tipos: duas linhas de 5 (a última posição é o menu ⋮)
+        .filter_types {
+            display: grid;
+            grid-template-columns: repeat(5, 2.75rem);
+        }
+
+        // ⋮ mais filtros (+18)
+        .filter_options {
+            position: relative;
+
+            summary {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 2.75rem;
+                height: 2.75rem;
+                border-radius: 50%;
+                border: 1px solid var(--seemore-button-border);
+                cursor: pointer;
+                list-style: none;
+                color: var(--text-primary);
+                transition: border-color .15s linear, transform .15s linear;
+
+                &::-webkit-details-marker {
+                    display: none;
+                }
+
+                &:hover {
+                    border-color: var(--text-primary);
+                    transform: translateY(-1px);
+                }
+
+                &:focus-visible {
+                    outline: 2px solid vars.$cor-ciano;
+                    outline-offset: 2px;
+                }
+
+                svg {
+                    width: 1.25rem;
+                    height: 1.25rem;
+                }
+            }
+
+            &[open] summary {
+                border-color: var(--text-primary);
+            }
+        }
+
+        // algum filtro do menu ligado: o ⋮ fica como um filtro ativo
+        .filter_options_on summary {
+            border-color: transparent;
+            background-color: var(--background-button);
+            color: var(--button-text-color);
+        }
+
+        .filter_menu {
+            position: absolute;
+            z-index: 20;
+            top: calc(100% + .4rem);
+            right: 0;
+            width: 17rem;
+            max-width: calc(100vw - 2rem);
+            display: flex;
+            flex-direction: column;
+            gap: .3rem;
+            padding: .6rem;
+            border: 1px solid var(--seemore-button-border);
+            border-radius: .75rem;
+            background-color: var(--background-divs);
+            box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .35);
+
+            >p {
+                padding: .2rem .45rem;
+                text-transform: uppercase;
+                letter-spacing: .04em;
+                @include vars.styleTexto(var(--text-description), .72rem, 700);
+            }
+        }
+
+        .filter_menu_item {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: .6rem;
+            padding: .55rem .5rem;
+            border-radius: .55rem;
+            text-decoration: none;
+            text-align: left;
+
+            &:hover {
+                background-color: rgba(127, 127, 127, .15);
+            }
+
+            >span:last-of-type {
+                display: flex;
+                flex-direction: column;
+                gap: .15rem;
+            }
+
+            strong {
+                @include vars.styleTexto(var(--text-primary), .9rem, 700);
+            }
+
+            small {
+                line-height: 1.35;
+                @include vars.styleTexto(var(--text-description), .78rem, 400);
+            }
+        }
+
+        .filter_check {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 1.15rem;
+            height: 1.15rem;
+            margin-top: .1rem;
+            border-radius: .3rem;
+            border: 2px solid var(--seemore-button-border);
+            color: var(--button-text-color);
+
+            svg {
+                width: .85rem;
+                height: .85rem;
+            }
+        }
+
+        .filter_menu_item.filter_active .filter_check {
+            border-color: transparent;
+            background-color: var(--background-button);
+        }
+
         // a lista nova está vindo do servidor
         .filter_pending {
             position: absolute;
@@ -260,6 +404,14 @@
             }
 
             .filter_group {
+                justify-content: center;
+            }
+
+            .filter_langs {
+                align-items: center;
+            }
+
+            .filter_row {
                 justify-content: center;
             }
         }

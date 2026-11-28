@@ -404,6 +404,17 @@
             @include vars.styleTexto(var(--text-description), .85rem, 400);
         }
 
+        .terms-notice {
+            margin: .2rem 0 0;
+            text-align: center;
+            @include vars.styleTexto(var(--text-description), .8rem, 400);
+
+            a {
+                color: var(--text-primary);
+                text-decoration: underline;
+            }
+        }
+
         .guest-anonymous-button {
             @extend %input-submit-default;
             background-color: transparent;

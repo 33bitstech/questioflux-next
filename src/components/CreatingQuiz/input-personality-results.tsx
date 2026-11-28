@@ -6,6 +6,7 @@ import { ImagePlus, Plus, Trash2, X } from 'lucide-react'
 import {
     emptyResult, ILocalPersonalityResult, MAX_PERSONALITY_RESULTS, MIN_PERSONALITY_RESULTS, resultColor
 } from '@/utils/personalityResults'
+import { useImageDrop } from '@/components/Experiences/Editor/use-image-drop'
 import styles from './input-personality-results.module.scss'
 
 interface IProps {
@@ -37,6 +38,23 @@ function ResultImage({ result, alt }: { result: ILocalPersonalityResult, alt: st
     return <Image src={preview} alt={alt} width={160} height={160} unoptimized={preview.startsWith('blob:')} />
 }
 
+// Espaço da imagem de um perfil: clicar escolhe; dá para arrastar uma imagem do computador.
+function ResultImagePicker({ result, alt, title, onFile }: { result: ILocalPersonalityResult, alt: string, title: string, onFile: (file: File) => void }) {
+    const { dragging, dropProps } = useImageDrop(onFile)
+    const choose = (e: ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0]
+        e.target.value = ''
+        if (file) onFile(file)
+    }
+    return (
+        <label className={`${styles.image_picker} ${dragging ? styles.image_dragging : ''}`} title={title} {...dropProps}>
+            <input type='file' accept='image/*' onChange={choose} />
+            <ResultImage result={result} alt={alt} />
+            <span className={styles.sr_only}>{title}</span>
+        </label>
+    )
+}
+
 // Capa do quiz de personalidade: os perfis a que as alternativas das perguntas vão levar.
 export default function InputPersonalityResults({ value, onChange, error, tieBreakQuestion, onTieBreakQuestionChange }: IProps) {
     const t = useTranslations('createQuizFlow.formComponent.personalityResults')
@@ -45,10 +63,8 @@ export default function InputPersonalityResults({ value, onChange, error, tieBre
     const update = (index: number, patch: Partial<ILocalPersonalityResult>) =>
         onChange(value.map((result, i) => i === index ? { ...result, ...patch } : result))
 
-    const handleFile = (index: number, e: ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0]
-        e.target.value = ''
-        if (!file || !isValidImage(file)) return
+    const acceptFile = (index: number, file: File) => {
+        if (!isValidImage(file)) return
         update(index, { file, removeImage: false })
     }
 
@@ -82,11 +98,7 @@ export default function InputPersonalityResults({ value, onChange, error, tieBre
 
                             <div className={styles.result_body}>
                                 <div className={styles.image_field}>
-                                    <label className={styles.image_picker} title={t('image')}>
-                                        <input type='file' accept='image/*' onChange={(e) => handleFile(index, e)} />
-                                        <ResultImage result={result} alt={t('imageAlt', { number: index + 1 })} />
-                                        <span className={styles.sr_only}>{t('image')}</span>
-                                    </label>
+                                    <ResultImagePicker result={result} alt={t('imageAlt', { number: index + 1 })} title={t('image')} onFile={(file) => acceptFile(index, file)} />
                                     {hasImage && (
                                         <button type='button' className={styles.clear_image} onClick={() => clearImage(index)} aria-label={t('removeImage')} title={t('removeImage')}>
                                             <X aria-hidden="true" />

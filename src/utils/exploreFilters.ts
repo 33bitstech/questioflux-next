@@ -36,6 +36,8 @@ export interface IExploreFilters {
     categories?: string
     type?: ExploreType
     lang?: ExploreLang
+    // "Mostrar +18" (?adult=show): sem ele, os quizzes +18 ficam fora da lista
+    adult?: boolean
     page: number
 }
 
@@ -71,6 +73,7 @@ export function parseExploreFilters(params?: TParams): IExploreFilters {
         categories: read(params, 'categories'),
         type: isExploreType(type) ? type : typeFromLegacy(read(params, 'typeQuiz')),
         lang: isExploreLang(lang) ? lang : undefined,
+        adult: read(params, 'adult') === 'show' || undefined,
         page: Number.isInteger(page) && page > 1 ? page : 1,
     }
 }
@@ -87,6 +90,7 @@ export function exploreHref(filters: Partial<IExploreFilters>): string {
     if (filters.categories) params.set('categories', filters.categories)
     if (filters.type) params.set('type', filters.type)
     if (filters.lang) params.set('lang', filters.lang)
+    if (filters.adult) params.set('adult', 'show')
     if (filters.page && filters.page > 1) params.set('page', String(filters.page))
     const query = params.toString()
     return query ? `/explore?${query}` : '/explore'
@@ -94,7 +98,7 @@ export function exploreHref(filters: Partial<IExploreFilters>): string {
 
 // Parâmetros da busca no backend (/api/quizzes/search ou /api/quizzes/public)
 export function exploreApiPath(filters: IExploreFilters, page = filters.page): string {
-    if (!hasExploreSearch(filters)) return `/api/quizzes/public?page=${page}`
+    if (!hasExploreSearch(filters)) return `/api/quizzes/public?page=${page}${filters.adult ? '&adult=show' : ''}`
 
     const params = new URLSearchParams()
     params.set('page', String(page))
@@ -103,5 +107,6 @@ export function exploreApiPath(filters: IExploreFilters, page = filters.page): s
     if (filters.categories) params.set('categories', filters.categories)
     if (filters.type) params.set('typeQuiz', EXPLORE_TYPES[filters.type])
     if (filters.lang) params.set('lang', filters.lang)
+    if (filters.adult) params.set('adult', 'show')
     return `/api/quizzes/search?${params.toString()}`
 }

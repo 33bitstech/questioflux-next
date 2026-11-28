@@ -9,6 +9,7 @@ import CardActions from './hover/card-actions'
 import { getQuizKind } from '@/utils/quizKind'
 import { useTranslations } from 'next-intl' // Importar
 import Skeleton from '../Loading/skeleton'
+import { useAdultConfirmed } from '@/utils/adultContent'
 
 interface IProps{
     quiz: IQuizes
@@ -20,6 +21,9 @@ export default function QuizCard({quiz}: IProps) {
     const [imageBackup, setImageBackup] = useState(false);
     const [isMobileMenuActive, setIsMobileMenuActive] = useState(false);
     const {resolvedTheme} = useTheme();
+    // capa +18 borrada até a pessoa confirmar a idade (no aviso de algum quiz +18)
+    const adultConfirmed = useAdultConfirmed();
+    const hideCover = quiz.adult === true && !adultConfirmed;
 
     // largura da tela e tema só existem no navegador: até montar, o card sai como no HTML do
     // servidor (versão de desktop, imagem padrão clara); senão a hidratação não bate e o React
@@ -66,7 +70,7 @@ export default function QuizCard({quiz}: IProps) {
                         }
                         width={400}
                         height={400}
-                        className={imageLoading ? styles.image_loading : styles.image_loaded}
+                        className={`${imageLoading ? styles.image_loading : styles.image_loaded} ${hideCover ? styles.image_adult : ''}`}
                         alt={quiz.description} 
                         onLoad={() => setImageLoading(false)}
                         onError={() => {
@@ -76,6 +80,7 @@ export default function QuizCard({quiz}: IProps) {
                         fetchPriority='high'
                         loading='lazy'
                     />
+                    {quiz.adult && <span className={styles.adult_badge}>+18</span>}
                     <div className={styles.footerImg}>
                         <div>
                             <p>{quiz.idiom}</p>

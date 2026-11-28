@@ -108,6 +108,15 @@
         cursor: pointer;
     }
 
+    // imagem sendo arrastada por cima
+    &.image_dragging {
+        border-style: solid;
+        border-color: var(--background-button);
+        outline: 2px dashed var(--background-button);
+        outline-offset: -6px;
+        transform: scale(.97);
+    }
+
     svg {
         width: 1.6rem;
         height: 1.6rem;

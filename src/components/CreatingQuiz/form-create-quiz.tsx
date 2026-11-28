@@ -71,6 +71,8 @@ export default function FormCreateQuiz({ styles, initialKind = 'quiz' }: IProps)
         [category, setCategory] = useState<string>(SUGGESTED_CATEGORY[initialKind] ?? ''),
         [tagsString, setTagsString] = useState<string>(''),
         [visibility, setVisibility] = useState<'public' | 'private'>('private'),
+        // +18: aviso de idade, sem anúncios, fora do Explorar sem o filtro
+        [audience, setAudience] = useState<'all' | 'adult'>('all'),
         [idiom, setIdiom] = useState<ContentLanguage>(getDefaultQuizIdiom(locale)),
         [finalMessages, setFinalMessages] = useState<IFinalMessages>(),
         [loading, setLoading] = useState<boolean>(false),
@@ -115,6 +117,7 @@ export default function FormCreateQuiz({ styles, initialKind = 'quiz' }: IProps)
                     category,
                     tags,
                     isPrivate,
+                    adult: audience === 'adult',
                     draft: true,
                     idiom,
                     kind,
@@ -157,6 +160,7 @@ export default function FormCreateQuiz({ styles, initialKind = 'quiz' }: IProps)
                 quiz_category: category,
                 quiz_language: idiom,
                 visibility,
+                adult: audience === 'adult',
                 has_cover: !!imageData,
                 tags_count: tags.length,
             })
@@ -268,6 +272,14 @@ export default function FormCreateQuiz({ styles, initialKind = 'quiz' }: IProps)
                         <option value="private">{t('selects.private')}</option>
                     </select>
                     <p id='visibility-hint' className={styles.kind_hint}>{t('hints.visibility')}</p>
+                </InputTextQuiz>
+
+                <InputTextQuiz styles={styles} labelFor='audience' labelValue={t('labels.audience')}>
+                    <select id="audience" value={audience} onChange={e => setAudience(e.target.value as 'all' | 'adult')} aria-describedby='audience-hint'>
+                        <option value="all">{t('selects.audienceAll')}</option>
+                        <option value="adult">{t('selects.audienceAdult')}</option>
+                    </select>
+                    <p id='audience-hint' className={styles.kind_hint}>{t('hints.audience')}</p>
                 </InputTextQuiz>
 
                 <InputTextQuiz styles={styles} labelFor='lang' labelValue={t('labels.idiom')}>

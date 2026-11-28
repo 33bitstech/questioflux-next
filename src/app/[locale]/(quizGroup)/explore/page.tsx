@@ -35,7 +35,8 @@ const QUIZ_TYPE_NAMES = {
 
 // Só tipo, idioma e página formam páginas próprias para o Google; busca por texto, tags e
 // categorias continuam acessíveis, mas fora do índice
-const isIndexable = (filters: IExploreFilters) => !filters.title && !filters.tags && !filters.categories
+// "Mostrar +18" também fica fora (os quizzes +18 nunca vão para o Google)
+const isIndexable = (filters: IExploreFilters) => !filters.title && !filters.tags && !filters.categories && !filters.adult
 
 // a mesma busca serve ao generateMetadata e à página: uma chamada por requisição
 const loadQuizzes = cache((filtersKey: string) => getQuizzes(JSON.parse(filtersKey) as IExploreFilters))

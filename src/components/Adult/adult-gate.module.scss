@@ -1,0 +1,74 @@
+@use '../../assets/styles/vars.scss';
+
+// Aviso +18: cobre a página inteira (o conteúdo fica borrado atrás) até a confirmação
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, .72);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+}
+
+.dialog {
+    width: 100%;
+    max-width: 26rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .9rem;
+    padding: 1.8rem 1.5rem;
+    border-radius: 1.1rem;
+    text-align: center;
+    background-color: var(--background-divs);
+    border: 1px solid var(--horizontal-rule-color);
+
+    h2 {
+        @include vars.styleTexto(var(--text-primary), 1.3rem, 800);
+    }
+
+    p {
+        line-height: 1.55;
+        @include vars.styleTexto(var(--text-description), .95rem, 400);
+    }
+}
+
+.icon {
+    width: 2.6rem;
+    height: 2.6rem;
+    color: #ff4d6d;
+}
+
+.actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    margin-top: .3rem;
+}
+
+.confirm,
+.leave {
+    width: 100%;
+    padding: .8rem 1rem;
+    border-radius: .7rem;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.confirm {
+    border: none;
+    background-color: var(--background-button);
+    @include vars.styleTexto(var(--button-text-color), .95rem, 700);
+}
+
+.leave {
+    border: 2px solid var(--background-button);
+    background-color: transparent;
+    @include vars.styleTexto(var(--text-primary), .95rem, 700);
+}

@@ -9,6 +9,7 @@ import { notFound } from 'next/navigation';
 import { getPublicQuiz, withoutQuestions } from '@/utils/publicQuiz';
 import { getQuizKind, hasLeaderboard } from '@/utils/quizKind';
 import { AdSenseLoader } from '@/components/Google/AdSenseScript';
+import AdultGate from '@/components/Adult/adult-gate';
 
 interface IProps {
     children: ReactNode,
@@ -31,6 +32,8 @@ export default async function LayoutQuizGroup({ children, params }: IProps) {
             {!quiz.adFree && <AdSenseLoader />}
 
             <ScrollToTop />
+            {/* +18: aviso de idade por cima da página até a confirmação */}
+            <AdultGate adult={quiz.adult} />
 
             <ContextualHeaderActions page='quiz' locale={locale} />
 

@@ -30,6 +30,7 @@ export default function MenuAside({auth}: IProps) {
                             <li><NavLink href='/pricing'>QuestioPlus</NavLink></li>
                             <li><NavLink href='/create/quiz'>{t('asideMenu.createQuiz')}</NavLink></li>
                             <li><NavLink href='/about-us'>{t('asideMenu.about')}</NavLink></li>
+                            <li><NavLink href='/terms'>{t('asideMenu.terms')}</NavLink></li>
                             <li><NavLink href='/blog'>{t('asideMenu.blog')}</NavLink></li>
                             <li><LinkProfile/></li>
                             <li><NavLink href={`/saves`}>{t('asideMenu.saves')}</NavLink></li>

@@ -5,9 +5,11 @@ export async function GET(request: NextRequest) {
     try {
         const { searchParams } = request.nextUrl
         const page = searchParams.get('page') || '1'
+        // "Mostrar +18" do Explorar
+        const adult = searchParams.get('adult') === 'show' ? '&adult=show' : ''
 
         const externalApiResponse = await ApiData({
-            path: `v2/public-quizzes?page=${page}`,
+            path: `v2/public-quizzes?page=${encodeURIComponent(page)}${adult}`,
             method: 'GET',
             cache: { cache: 'no-store' },
         });
