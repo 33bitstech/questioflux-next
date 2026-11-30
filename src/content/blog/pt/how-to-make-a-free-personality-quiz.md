@@ -4,7 +4,7 @@ description: Passo a passo para montar um quiz de personalidade do zero, definir
 tag: Tutorial
 author: Equipe QuestioFlux
 publishedAt: 2026-10-28
-updatedAt: 2026-11-25
+updatedAt: 2026-11-30
 status: published
 cta: personality
 ---
@@ -17,7 +17,7 @@ Neste guia você monta um quiz desses do zero no QuestioFlux, com um exemplo com
 
 Um bom quiz de personalidade começa no papel, com três decisões:
 
-1. **Os resultados possíveis.** De 2 a 12 perfis. Para o primeiro quiz, 3 ou 4 funcionam bem: poucos o bastante para diferenciar, muitos o bastante para ninguém achar que o resultado era óbvio.
+1. **Os resultados possíveis.** De 2 a 7 perfis no plano grátis (até 20 com o QuestioPlus). Para o primeiro quiz, 3 ou 4 funcionam bem: poucos o bastante para diferenciar, muitos o bastante para ninguém achar que o resultado era óbvio.
 2. **O que cada resultado diz sobre a pessoa.** Uma descrição curta, positiva e específica. "Você observa antes de agir e gosta de entender as coisas a fundo" é melhor do que "você é legal".
 3. **As perguntas.** Situações do dia a dia funcionam melhor do que perguntas diretas ("Você é corajoso?"). Entre 6 e 10 perguntas costuma ser o ponto em que o quiz fica interessante sem cansar.
 
@@ -108,10 +108,10 @@ O quiz de personalidade também funciona muito bem ao vivo, com todo mundo no me
 
 ## Limites do plano grátis
 
-Conferido em 25 de novembro de 2026:
+Conferido em 30 de novembro de 2026:
 
-- **Grátis:** quizzes de personalidade com até 10 perguntas, até 6 alternativas por pergunta, de 2 a 12 resultados com imagem, pergunta de desempate, compartilhamento por link e incorporação em sites.
-- **Imagens nas perguntas e alternativas, mais de 10 perguntas e mais alternativas** exigem o **QuestioPlus** (R$ 3,50 por mês) ou um **passe avulso** (R$ 2,99), que libera esses recursos em um quiz. Depois de liberado, o quiz continua editável mesmo sem passe sobrando.
+- **Grátis:** quizzes de personalidade com até 10 perguntas, até 6 alternativas por pergunta, de 2 a 7 resultados com imagem, pergunta de desempate, compartilhamento por link e incorporação em sites.
+- **Imagens nas perguntas e alternativas, mais de 10 perguntas, mais alternativas e até 20 resultados** exigem o **QuestioPlus** (R$ 3,50 por mês) ou um **passe avulso** (R$ 2,99), que libera esses recursos em um quiz. Depois de liberado, o quiz continua editável mesmo sem passe sobrando.
 
 Os valores acima são os preços em real. Nos outros idiomas, o site mostra o preço em dólar ou em euro.
 

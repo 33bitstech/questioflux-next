@@ -20,7 +20,7 @@ import WarningReset from '../widgets/warning-reset'
 import InputKindQuiz from '../CreatingQuiz/input-kind-quiz'
 import ContentLanguageSelect from '../CreatingQuiz/content-language-select'
 import { ContentLanguage, normalizeContentLanguage } from '@/utils/contentLanguages'
-import { contentFamily, getQuizKind, isExperienceKind, QuizKind, quizKinds } from '@/utils/quizKind'
+import { contentFamily, getQuizKind, isExperienceKind, isQuizPremiumUnlocked, QuizKind, quizKinds } from '@/utils/quizKind'
 import InputPersonalityResults from '../CreatingQuiz/input-personality-results'
 import { ILocalPersonalityResult, initialResults, resultsSnapshot, toApiResults, toLocalResults } from '@/utils/personalityResults'
 import { uploadResultImages } from '../CreatingQuiz/upload-result-images'
@@ -370,6 +370,7 @@ export default function FormEditQuiz({ styles, quiz }: IProps) {
                     error={getError('personalityResults')}
                     tieBreakQuestion={tieBreakQuestion}
                     onTieBreakQuestionChange={(question) => { setTieBreakQuestion(question); resetTypeError('personalityResults') }}
+                    premiumUnlocked={!!quiz && !quiz.err && isQuizPremiumUnlocked(quiz)}
                 />
             ) : !experience && (
                 <div className={styles.messages}>

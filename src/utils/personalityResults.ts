@@ -14,13 +14,16 @@ export interface ILocalPersonalityResult {
 }
 
 export const MIN_PERSONALITY_RESULTS = 2
-export const MAX_PERSONALITY_RESULTS = 12
+// grátis: até 7; com o QuestioPlus, um crédito avulso ou o quiz já liberado, até 20
+export const MAX_FREE_PERSONALITY_RESULTS = 7
+export const MAX_PERSONALITY_RESULTS = 20
 
 // uma cor por resultado, para ligar visualmente as alternativas das perguntas ao perfil.
 // Verde e vermelho ficam por último: nos outros tipos eles significam certa e errada.
 export const RESULT_COLORS = [
     '#0047FF', '#7A5AF8', '#F79009', '#EE46BC', '#06AED4', '#66C61C',
-    '#FF692E', '#2E90FA', '#B54708', '#9E77ED', '#039855', '#D92D20',
+    '#FF692E', '#2E90FA', '#B54708', '#9E77ED', '#DD2590', '#0E9384',
+    '#4E5BA6', '#CA8504', '#875BF7', '#E04F16', '#15B79E', '#6172F3', '#039855', '#D92D20',
 ]
 
 export const resultColor = (index: number) => RESULT_COLORS[index % RESULT_COLORS.length]

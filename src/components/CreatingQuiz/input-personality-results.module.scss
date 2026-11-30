@@ -193,6 +193,21 @@
     }
 }
 
+.add:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.limit {
+    line-height: 1.45;
+    @include vars.styleTexto(var(--text-primary), .85rem, 500);
+
+    a {
+        color: var(--secondary-color);
+        text-decoration: underline;
+    }
+}
+
 .error {
     @include vars.styleTexto(vars.$cor-errorColor, .86rem, 400);
 

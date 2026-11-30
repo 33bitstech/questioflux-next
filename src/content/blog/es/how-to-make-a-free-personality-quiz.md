@@ -4,7 +4,7 @@ description: Paso a paso para hacer un test de personalidad desde cero, definir 
 tag: Tutorial
 author: Equipo QuestioFlux
 publishedAt: 2026-10-28
-updatedAt: 2026-11-25
+updatedAt: 2026-11-30
 status: published
 cta: personality
 ---
@@ -17,7 +17,7 @@ En esta guía harás uno desde cero en QuestioFlux, con un ejemplo completo para
 
 Un buen test de personalidad empieza en papel, con tres decisiones:
 
-1. **Los resultados posibles.** De 2 a 12 perfiles. Para un primer test, 3 o 4 funcionan bien: pocos para poder diferenciarlos y suficientes para que nadie sienta que el resultado era obvio.
+1. **Los resultados posibles.** De 2 a 7 perfiles en el plan gratuito (hasta 20 con QuestioPlus). Para un primer test, 3 o 4 funcionan bien: pocos para poder diferenciarlos y suficientes para que nadie sienta que el resultado era obvio.
 2. **Lo que cada resultado dice de la persona.** Una descripción corta, positiva y específica. "Observas antes de actuar y te gusta entender las cosas a fondo" es mejor que "eres buena onda".
 3. **Las preguntas.** Las situaciones del día a día funcionan mejor que las preguntas directas ("¿Eres valiente?"). Entre 6 y 10 preguntas suele ser el punto en que el test resulta interesante sin cansar.
 
@@ -108,10 +108,10 @@ Un test de personalidad también funciona muy bien en persona, con todos en el m
 
 ## Límites del plan gratuito
 
-Comprobado el 25 de noviembre de 2026:
+Comprobado el 30 de noviembre de 2026:
 
-- **Gratis:** tests de personalidad con hasta 10 preguntas, hasta 6 opciones por pregunta, de 2 a 12 resultados con imagen, pregunta de desempate, compartir por enlace e insertar en sitios web.
-- **Imágenes en preguntas y opciones, más de 10 preguntas y más opciones** requieren **QuestioPlus** (3,50 US$ o 3,50 € al mes) o un **pase único** (2,99 US$ o 2,99 €), que desbloquea esos recursos en un quiz. Una vez desbloqueado, el quiz sigue siendo editable aunque no te queden pases.
+- **Gratis:** tests de personalidad con hasta 10 preguntas, hasta 6 opciones por pregunta, de 2 a 7 resultados con imagen, pregunta de desempate, compartir por enlace e insertar en sitios web.
+- **Imágenes en preguntas y opciones, más de 10 preguntas, más opciones y hasta 20 resultados** requieren **QuestioPlus** (3,50 US$ o 3,50 € al mes) o un **pase único** (2,99 US$ o 2,99 €), que desbloquea esos recursos en un quiz. Una vez desbloqueado, el quiz sigue siendo editable aunque no te queden pases.
 
 En español puedes pagar en dólares o en euros.
 

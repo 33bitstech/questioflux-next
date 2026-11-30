@@ -4,7 +4,7 @@ description: Comparamos QuestioFlux, Formulários Google, Kahoot!, Wayground (an
 tag: Comparativo
 author: Equipe QuestioFlux
 publishedAt: 2026-10-28
-updatedAt: 2026-11-25
+updatedAt: 2026-11-30
 status: published
 cta: quiz
 ---
@@ -32,7 +32,7 @@ O [QuestioFlux](/pt/create/quiz) é a nossa ferramenta. Ele começou com os quiz
 - quizzes com até 10 perguntas e até 6 alternativas por pergunta;
 - prova online com uma explicação em cada alternativa, que o aluno só vê na correção, depois de entregar;
 - correção com filtros para ver só as questões erradas ou só as certas;
-- quiz de personalidade com 2 a 12 resultados (com imagem), uma pergunta de desempate opcional e um resultado que a pessoa pode compartilhar;
+- quiz de personalidade com 2 a 7 resultados (até 20 com o QuestioPlus, com imagem), uma pergunta de desempate opcional e um resultado que a pessoa pode compartilhar;
 - ranking, comentários, lista de participantes e opção de ocultar a própria atividade.
 
 **Os formatos interativos, também no plano grátis:**

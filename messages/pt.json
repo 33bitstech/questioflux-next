@@ -651,7 +651,7 @@
             "kindLocked": "{kind, select, tournament {Com o conteúdo já criado, o formato não pode ser trocado.} story {Com o conteúdo já criado, o formato não pode ser trocado.} compatibility {Com o conteúdo já criado, o formato não pode ser trocado.} other {Com perguntas já criadas, não dá para trocar de ou para o quiz de personalidade.}}",
             "personalityResults": {
                 "label": "Resultados possíveis",
-                "hint": "Cada alternativa das perguntas vai levar a um destes resultados. Crie de {min} a {max}.",
+                "hint": "Cada alternativa das perguntas vai levar a um destes resultados. Crie de {min} a {free} resultados, ou até {max} com o QuestioPlus.",
                 "resultNumber": "Resultado {number}",
                 "remove": "Remover o resultado {number}",
                 "image": "Escolher a imagem do resultado",
@@ -670,7 +670,9 @@
                     "optionLabel": "Alternativa que leva a {result}",
                     "optionPlaceholder": "Alternativa que leva a este resultado"
                 },
-                "titleExamples": "Coruja|Leão|Golfinho|Raposa|Lobo|Gato|Águia|Urso"
+                "titleExamples": "Coruja|Leão|Golfinho|Raposa|Lobo|Gato|Águia|Urso",
+                "limit": "No plano grátis, o quiz de personalidade tem até {free} resultados. <link>Assine o QuestioPlus ou compre um crédito</link> para criar até {max}.",
+                "creditNote": "Com mais de {free} resultados, salvar usa 1 crédito avulso. Depois disso, este quiz fica liberado."
             },
             "statusHints": {
                 "draft": "{kind, select, tournament {Rascunho não aparece no Explorar nem no Google. Escolha Finalizado quando o torneio estiver pronto.} story {Rascunho não aparece no Explorar nem no Google. Escolha Finalizado quando a história estiver pronta.} compatibility {Rascunho não aparece no Explorar nem no Google. Escolha Finalizado quando o teste estiver pronto.} other {Rascunho não aparece no Explorar nem no Google. Escolha Finalizado quando o quiz estiver pronto.}}",
@@ -1387,7 +1389,7 @@
             "steps": [
                 {
                     "title": "Crie os resultados",
-                    "text": "Na capa, cadastre de 2 a 12 resultados com nome, descrição e, se quiser, uma imagem."
+                    "text": "Na capa, cadastre de 2 a 7 resultados (até 20 com o QuestioPlus) com nome, descrição e, se quiser, uma imagem."
                 },
                 {
                     "title": "Escreva as perguntas",
@@ -1465,7 +1467,7 @@
                 },
                 {
                     "question": "Quantos resultados posso criar?",
-                    "answer": "De 2 a 12 resultados por quiz, cada um com nome, descrição e imagem opcional."
+                    "answer": "De 2 a 7 resultados por quiz no plano grátis, ou até 20 com o QuestioPlus, cada um com nome, descrição e imagem opcional."
                 },
                 {
                     "question": "Precisa de conta para responder?",
@@ -2441,6 +2443,12 @@
                             "free": "Até 6",
                             "plus": "Até 15",
                             "pass": "Até 15"
+                        },
+                        {
+                            "label": "Resultados no quiz de personalidade",
+                            "free": "Até 7",
+                            "plus": "Até 20",
+                            "pass": "Até 20"
                         },
                         {
                             "label": "Imagens nas perguntas e nas alternativas",

@@ -651,7 +651,7 @@
             "kindLocked": "{kind, select, tournament {内容创建后，就不能再更换形式。} story {内容创建后，就不能再更换形式。} compatibility {内容创建后，就不能再更换形式。} other {已经有题目后，就不能改成性格测验，也不能从性格测验改成其他类型。}}",
             "personalityResults": {
                 "label": "可能的结果",
-                "hint": "题目中的每个选项都会通向其中一个结果。请创建 {min} 到 {max} 个结果。",
+                "hint": "题目中的每个选项都会通向其中一个结果。请创建 {min} 到 {free} 个结果，开通 QuestioPlus 后最多可创建 {max} 个。",
                 "resultNumber": "结果 {number}",
                 "remove": "删除结果 {number}",
                 "image": "选择结果图片",
@@ -670,7 +670,9 @@
                     "optionLabel": "通向“{result}”的选项",
                     "optionPlaceholder": "通向这个结果的选项"
                 },
-                "titleExamples": "猫头鹰|狮子|海豚|狐狸|狼|猫|鹰|熊"
+                "titleExamples": "猫头鹰|狮子|海豚|狐狸|狼|猫|鹰|熊",
+                "limit": "免费版的性格测验最多可有 {free} 个结果。<link>订阅 QuestioPlus 或购买单次通行证</link>，最多可创建 {max} 个。",
+                "creditNote": "结果超过 {free} 个时，保存会使用 1 张单次通行证。之后该测验将保持解锁。"
             },
             "statusHints": {
                 "draft": "{kind, select, tournament {草稿不会出现在“探索”或 Google 中。淘汰赛准备好后请选择“已完成”。} story {草稿不会出现在“探索”或 Google 中。故事准备好后请选择“已完成”。} compatibility {草稿不会出现在“探索”或 Google 中。测试准备好后请选择“已完成”。} other {草稿不会出现在“探索”或 Google 中。测验准备好后请选择“已完成”。}}",
@@ -1476,7 +1478,7 @@
             "steps": [
                 {
                     "title": "创建结果",
-                    "text": "在封面里添加 2 到 12 个结果，每个都有名称、描述，还可以配一张图片。"
+                    "text": "在封面里添加 2 到 7 个结果（开通 QuestioPlus 最多 20 个），每个都有名称、描述，还可以配一张图片。"
                 },
                 {
                     "title": "编写题目",
@@ -1554,7 +1556,7 @@
                 },
                 {
                     "question": "可以创建多少个结果？",
-                    "answer": "每个测验 2 到 12 个结果，每个都有名称、描述和可选的图片。"
+                    "answer": "免费版每个测验 2 到 7 个结果，QuestioPlus 最多 20 个，每个都有名称、描述和可选的图片。"
                 },
                 {
                     "question": "作答需要账户吗？",
@@ -2437,6 +2439,12 @@
                             "free": "最多 6 个",
                             "plus": "最多 15 个",
                             "pass": "最多 15 个"
+                        },
+                        {
+                            "label": "性格测验的结果数",
+                            "free": "最多 7 个",
+                            "plus": "最多 20 个",
+                            "pass": "最多 20 个"
                         },
                         {
                             "label": "题目和选项配图",

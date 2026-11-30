@@ -4,7 +4,7 @@ description: Comparamos QuestioFlux, Formularios de Google, Kahoot!, Wayground (
 tag: Comparativa
 author: Equipo QuestioFlux
 publishedAt: 2026-10-28
-updatedAt: 2026-11-25
+updatedAt: 2026-11-30
 status: published
 cta: quiz
 ---
@@ -32,7 +32,7 @@ Casi todas las páginas para hacer quizzes y tests tienen un plan gratuito, pero
 - quizzes con hasta 10 preguntas y hasta 6 opciones por pregunta;
 - examen online con una explicación en cada opción, que el alumno solo ve en la corrección, después de entregar;
 - corrección con filtros para ver solo las preguntas incorrectas o solo las correctas;
-- test de personalidad con 2 a 12 resultados (con imagen), una pregunta de desempate opcional y un resultado que la persona puede compartir;
+- test de personalidad con 2 a 7 resultados (hasta 20 con QuestioPlus, con imagen), una pregunta de desempate opcional y un resultado que la persona puede compartir;
 - ranking, comentarios, lista de participantes y opción de ocultar tu propia actividad.
 
 **Los formatos interactivos, también gratis:**

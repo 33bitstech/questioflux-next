@@ -4,7 +4,7 @@ description: A step-by-step guide to building a personality quiz from scratch, s
 tag: Tutorial
 author: QuestioFlux Team
 publishedAt: 2026-10-28
-updatedAt: 2026-11-25
+updatedAt: 2026-11-30
 status: published
 cta: personality
 ---
@@ -17,7 +17,7 @@ In this guide you will build one from scratch on QuestioFlux, with a complete ex
 
 A good personality quiz starts on paper, with three decisions:
 
-1. **The possible results.** Between 2 and 12 profiles. For a first quiz, 3 or 4 work well: few enough to tell them apart, enough that nobody feels the result was obvious.
+1. **The possible results.** Between 2 and 7 profiles on the free plan (up to 20 with QuestioPlus). For a first quiz, 3 or 4 work well: few enough to tell them apart, enough that nobody feels the result was obvious.
 2. **What each result says about the person.** A short, positive and specific description. "You observe before you act and like to understand things deeply" beats "you are nice".
 3. **The questions.** Everyday situations work better than direct questions ("Are you brave?"). Between 6 and 10 questions is usually the sweet spot where the quiz is interesting without getting tiring.
 
@@ -108,10 +108,10 @@ A personality quiz also works great in person, with everyone in the same room:
 
 ## Free plan limits
 
-Checked on November 25, 2026:
+Checked on November 30, 2026:
 
-- **Free:** personality quizzes with up to 10 questions, up to 6 options per question, 2 to 12 results with images, a tie-break question, sharing by link and embedding on websites.
-- **Images on questions and options, more than 10 questions and more options** require **QuestioPlus** ($3.50 per month) or a **one-time pass** ($2.99), which unlocks those features on one quiz. Once unlocked, the quiz stays editable even with no passes left.
+- **Free:** personality quizzes with up to 10 questions, up to 6 options per question, 2 to 7 results with images, a tie-break question, sharing by link and embedding on websites.
+- **Images on questions and options, more than 10 questions, more options and up to 20 results** require **QuestioPlus** ($3.50 per month) or a **one-time pass** ($2.99), which unlocks those features on one quiz. Once unlocked, the quiz stays editable even with no passes left.
 
 Prices above are in US dollars. The site shows prices in Brazilian reais in Portuguese, and Spanish speakers can also pay in euros.
 

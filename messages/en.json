@@ -651,7 +651,7 @@
             "kindLocked": "{kind, select, tournament {Once the content exists, the format cannot be changed.} story {Once the content exists, the format cannot be changed.} compatibility {Once the content exists, the format cannot be changed.} other {Once questions exist, you cannot switch to or from the personality quiz.}}",
             "personalityResults": {
                 "label": "Possible results",
-                "hint": "Every option in your questions will lead to one of these results. Create between {min} and {max}.",
+                "hint": "Every option in your questions will lead to one of these results. Create between {min} and {free} results, or up to {max} with QuestioPlus.",
                 "resultNumber": "Result {number}",
                 "remove": "Remove result {number}",
                 "image": "Choose the result image",
@@ -670,7 +670,9 @@
                     "optionLabel": "Alternative that leads to {result}",
                     "optionPlaceholder": "Alternative that leads to this result"
                 },
-                "titleExamples": "Owl|Lion|Dolphin|Fox|Wolf|Cat|Eagle|Bear"
+                "titleExamples": "Owl|Lion|Dolphin|Fox|Wolf|Cat|Eagle|Bear",
+                "limit": "On the free plan, a personality quiz can have up to {free} results. <link>Subscribe to QuestioPlus or buy a one-time credit</link> to create up to {max}.",
+                "creditNote": "With more than {free} results, saving uses 1 one-time credit. After that, this quiz stays unlocked."
             },
             "statusHints": {
                 "draft": "{kind, select, tournament {Drafts do not show up in Explore or on Google. Choose Finished when the tournament is ready.} story {Drafts do not show up in Explore or on Google. Choose Finished when the story is ready.} compatibility {Drafts do not show up in Explore or on Google. Choose Finished when the test is ready.} other {Drafts do not show up in Explore or on Google. Choose Finished when the quiz is ready.}}",
@@ -1387,7 +1389,7 @@
             "steps": [
                 {
                     "title": "Create the results",
-                    "text": "On the cover, add between 2 and 12 results with a name, a description and, if you like, an image."
+                    "text": "On the cover, add between 2 and 7 results (up to 20 with QuestioPlus) with a name, a description and, if you like, an image."
                 },
                 {
                     "title": "Write the questions",
@@ -1465,7 +1467,7 @@
                 },
                 {
                     "question": "How many results can I create?",
-                    "answer": "Between 2 and 12 results per quiz, each with a name, a description and an optional image."
+                    "answer": "Between 2 and 7 results per quiz on the free plan, or up to 20 with QuestioPlus, each with a name, a description and an optional image."
                 },
                 {
                     "question": "Do people need an account to answer?",
@@ -2441,6 +2443,12 @@
                             "free": "Up to 6",
                             "plus": "Up to 15",
                             "pass": "Up to 15"
+                        },
+                        {
+                            "label": "Results in a personality quiz",
+                            "free": "Up to 7",
+                            "plus": "Up to 20",
+                            "pass": "Up to 20"
                         },
                         {
                             "label": "Images in questions and answers",

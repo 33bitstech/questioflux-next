@@ -4,7 +4,7 @@ description: QuestioFlux, Google Forms, Kahoot!, Wayground (formerly Quizizz) an
 tag: Comparison
 author: QuestioFlux Team
 publishedAt: 2026-10-28
-updatedAt: 2026-11-25
+updatedAt: 2026-11-30
 status: published
 cta: quiz
 ---
@@ -32,7 +32,7 @@ Almost every free quiz maker has a free plan, but the catch is always somewhere 
 - quizzes with up to 10 questions and up to 6 options per question;
 - online tests with an explanation on every option, which students only see in the answer key, after submitting;
 - an answer key with filters to show only the wrong or only the right questions;
-- personality quizzes with 2 to 12 results (with images), an optional tie-break question and a result people can share;
+- personality quizzes with 2 to 7 results (up to 20 with QuestioPlus, with images), an optional tie-break question and a result people can share;
 - leaderboard, comments, a participants list and the option to hide your own activity.
 
 **The interactive formats, also free:**
